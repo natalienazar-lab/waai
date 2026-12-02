@@ -8,6 +8,17 @@ const BOOKING_URL = "";
 
 const T={
 "uk": {
+"subH": "Будьте в курсі",
+"subP": "Нові статті, анонси вебінарів і оновлення фреймворку WAAI просто на вашу пошту. Без спаму, відписатися можна будь-коли.",
+"sName": "Ім'я (за бажанням)",
+"sEmail": "Пошта",
+"sBtn": "Підписатися",
+"sConsent": "Погоджуюся отримувати листи від WAAI, а також на те, щоб моє ім'я та пошту зберігали лише для цієї розсилки. У кожному листі є посилання, щоб відписатися.",
+"sBad": "Вкажіть правильну адресу пошти.",
+"sNoConsent": "Позначте згоду на отримання листів.",
+"sLimit": "Забагато спроб. Спробуйте трохи пізніше.",
+"sOk": "Дякуємо! Ви підписані. Ми надіслали вітальний лист на {e} (якщо не бачите, перевірте папку «Спам»).",
+"sErr": "Не вдалося підписатися. Спробуйте ще раз або напишіть нам на info@wisely-applied-ai.com.",
 "h1h": "Який рівень <em>ШІ-зрілості</em> у вашій компанії?",
 "lede": "Чесна самооцінка за моделлю WAAI і план перших кроків.",
 "f1": "5–7 хвилин",
@@ -69,6 +80,17 @@ const T={
 "sending": "Надсилаю…"
 },
 "en": {
+"subH": "Stay in the loop",
+"subP": "New articles, webinar dates and framework updates from WAAI, straight to your inbox. No spam, unsubscribe any time.",
+"sName": "Name (optional)",
+"sEmail": "Email",
+"sBtn": "Subscribe",
+"sConsent": "I agree to receive emails from WAAI and for my name and email to be kept for this purpose only. Every email has an unsubscribe link.",
+"sBad": "Add a valid email address.",
+"sNoConsent": "Please tick the box to agree to receive emails.",
+"sLimit": "Too many attempts. Please try again a little later.",
+"sOk": "Thank you, you're subscribed! We've sent a welcome email to {e} (check your spam folder if you don't see it).",
+"sErr": "We couldn't subscribe you. Please try again or email us at info@wisely-applied-ai.com.",
 "h1h": "What is your company's <em>AI maturity</em> level?",
 "lede": "An honest self-check on the WAAI model, with your first next steps.",
 "f1": "5–7 minutes",
@@ -327,9 +349,32 @@ function setLang(l){
   try { localStorage.setItem("waai-lang", l); } catch (e) {}
   try { const u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(null, "", u); } catch (e) {}
   applyLang(); render(false);
+  document.getElementById("s-sent").hidden = true;
 }
 document.getElementById("lang-uk").onclick = () => setLang("uk");
 document.getElementById("lang-en").onclick = () => setLang("en");
+
+/* Newsletter subscription (footer), same endpoint as the main site */
+document.getElementById("sub-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.currentTarget, out = document.getElementById("s-sent"), btn = f.querySelector("button[type=submit]");
+  const email = f.email.value.trim();
+  out.hidden = false;
+  if (!/^\S+@\S+\.\S+$/.test(email)) { out.textContent = t("sBad"); f.email.focus(); return; }
+  if (!f.consent.checked) { out.textContent = t("sNoConsent"); return; }
+  btn.disabled = true;
+  const data = new FormData(f);
+  data.set("lang", lang);
+  data.set("page", "/assessment/");
+  try {
+    const r = await fetch("/subscribe.php", { method: "POST", body: data, headers: { "Accept": "application/json" } });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 429) { out.textContent = t("sLimit"); return; }
+    if (!r.ok || !j.ok) throw new Error();
+    f.reset();
+    out.textContent = t("sOk").replace("{e}", email);
+  } catch { out.textContent = t("sErr"); } finally { btn.disabled = false; }
+});
 
 applyLang();
 fetch("data.json?v=20261127").then(r => r.json()).then(d => { D = d; render(false); })
