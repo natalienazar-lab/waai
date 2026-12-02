@@ -115,7 +115,9 @@ const UK = {tm3r:"Співзасновниця · стратегія і тран
   o1:"Безкоштовна перша розмова", o2:"Консультації, навчання й вебінари", o3:"Ранній доступ до оцінки ШІ",
   fName:"Ім'я", fEmail:"Робоча пошта", fCompany:"Компанія", fSize:"Розмір компанії", fInterest:"Мене цікавить",
   opt1:"Приватна консультація", opt2:"Корпоративне навчання", opt3:"Вебінари чи навчання для практиків", opt4:"Оцінка ШІ", opt5:"Стати design-партнером", opt6:"Інше",
-  fMsg:"Де зараз ваша організація з ШІ?", fSend:"Надіслати", fNote:"Ваші дані використаємо лише для відповіді.", foot1:"Мудре застосування ШІ"
+  fMsg:"Де зараз ваша організація з ШІ?", fSend:"Надіслати", fNote:"Ваші дані використаємо лише для відповіді.", foot1:"Мудре застосування ШІ",
+  subH:"Будьте в курсі", subP:"Нові статті, анонси вебінарів і оновлення фреймворку WAAI просто на вашу пошту. Без спаму, відписатися можна будь-коли.",
+  sName:"Ім'я (за бажанням)", sEmail:"Пошта", sBtn:"Підписатися", sConsent:"Погоджуюся отримувати листи від WAAI, а також на те, щоб моє ім'я та пошту зберігали лише для цієї розсилки. У кожному листі є посилання, щоб відписатися."
 };
 
 
@@ -194,6 +196,7 @@ function setLang(l){
   document.getElementById("lang-en").setAttribute("aria-pressed", String(l === "en"));
   document.getElementById("lang-uk").setAttribute("aria-pressed", String(l === "uk"));
   document.getElementById("f-sent").hidden = true;
+  document.getElementById("s-sent").hidden = true;
   try { localStorage.setItem("waai-lang", l); } catch(e) {}
   if (window.coverLabel) window.coverLabel();
 }
@@ -232,6 +235,30 @@ document.getElementById("contact-form").addEventListener("submit", async e => {
     out.textContent = uk ? "Дякуємо, " + name + "! Ми отримали вашу заявку й відповімо на " + email + "." : "Thank you, " + name + "! We've received your request and will reply to " + email + ".";
   } catch {
     out.textContent = uk ? "Не вдалося надіслати форму. Напишіть нам на info@wisely-applied-ai.com." : "The form couldn't be sent. Please email us at info@wisely-applied-ai.com.";
+  } finally { btn.disabled = false; }
+});
+
+/* newsletter subscription (footer, every page) */
+document.getElementById("sub-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.currentTarget, uk = lang === "uk", out = document.getElementById("s-sent"), btn = f.querySelector("button[type=submit]");
+  const email = f.email.value.trim();
+  out.hidden = false;
+  if (!/^\S+@\S+\.\S+$/.test(email)) { out.textContent = uk ? "Вкажіть правильну адресу пошти." : "Add a valid email address."; f.email.focus(); return; }
+  if (!f.consent.checked) { out.textContent = uk ? "Позначте згоду на отримання листів." : "Please tick the box to agree to receive emails."; return; }
+  btn.disabled = true;
+  const data = new FormData(f);
+  data.set("lang", uk ? "uk" : "en");
+  data.set("page", (location.pathname + location.hash).slice(0, 100));
+  try {
+    const r = await fetch("/subscribe.php", {method:"POST", body:data, headers:{"Accept":"application/json"}});
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 429) { out.textContent = uk ? "Забагато спроб. Спробуйте трохи пізніше." : "Too many attempts. Please try again a little later."; return; }
+    if (!r.ok || !j.ok) throw new Error();
+    f.reset();
+    out.textContent = uk ? "Дякуємо! Ви підписані. Ми надіслали вітальний лист на " + email + " (якщо не бачите, перевірте папку «Спам»)." : "Thank you, you're subscribed! We've sent a welcome email to " + email + " (check your spam folder if you don't see it).";
+  } catch {
+    out.textContent = uk ? "Не вдалося підписатися. Спробуйте ще раз або напишіть нам на info@wisely-applied-ai.com." : "We couldn't subscribe you. Please try again or email us at info@wisely-applied-ai.com.";
   } finally { btn.disabled = false; }
 });
 
