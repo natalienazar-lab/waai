@@ -13,11 +13,7 @@ img{max-width:100%}
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --wrap:1140px;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#0B121B; --surface:#131D29; --ink:#E8EDF2; --muted:#9BA8B6; --line:rgba(232,237,242,.12);
-  --green:#6CC198; --amber:#EDB458; --blue:#88A9EA;
-  --green-soft:rgba(108,193,152,.13); --amber-soft:rgba(237,180,88,.13); --blue-soft:rgba(136,169,234,.13);
-  --hero-bg:#111E30; color-scheme:dark}}
+/* Always light (same look on phones in dark mode as on desktop); [data-theme="dark"] below is kept for later */
 :root[data-theme="dark"]{
   --paper:#0B121B; --surface:#131D29; --ink:#E8EDF2; --muted:#9BA8B6; --line:rgba(232,237,242,.12);
   --green:#6CC198; --amber:#EDB458; --blue:#88A9EA;

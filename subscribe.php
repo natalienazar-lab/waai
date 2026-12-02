@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     : ($uk ? 'Можливо, посилання скопійоване не повністю. Напишіть нам на info@wisely-applied-ai.com, і ми вас відпишемо.' : 'The link may be incomplete. Email us at info@wisely-applied-ai.com and we will unsubscribe you.');
   $home = $uk ? '/uk/' : '/';
   echo '<!doctype html><html lang="' . ($uk ? 'uk' : 'en') . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">'
-    . '<title>' . $title . ' · WAAI</title><link rel="stylesheet" href="/assets/css/site.css?v=20261202"></head>'
+    . '<title>' . $title . ' · WAAI</title><link rel="stylesheet" href="/assets/css/site.css?v=20261202b"></head>'
     . '<body><main class="wrap" style="max-width:560px;padding-block:80px"><h1 style="font-size:1.8rem;margin-bottom:14px">' . $title . '</h1>'
     . '<p style="margin-bottom:24px">' . $text . '</p><a class="btn btn-primary" href="' . $home . '">' . ($uk ? 'На сайт WAAI' : 'Back to WAAI') . '</a></main></body></html>';
   exit;

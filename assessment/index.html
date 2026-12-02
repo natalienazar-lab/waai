@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI maturity assessment · WAAI</title>
 <meta name="description" content="Free WAAI quick AI maturity assessment: 9–15 questions, your level on the 5-level WAAI model (L1–L5) and first next steps, with a personal report.">
@@ -26,11 +27,7 @@
   --f-body:"Commissioner","Segoe UI",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#0B121B; --surface:#131D29; --ink:#E8EDF2; --muted:#9BA8B6; --line:rgba(232,237,242,.12);
-  --green:#6CC198; --amber:#EDB458; --blue:#88A9EA;
-  --green-soft:rgba(108,193,152,.13); --amber-soft:rgba(237,180,88,.13); --blue-soft:rgba(136,169,234,.13);
-  --hero-bg:#111E30; color-scheme:dark}}
+/* Always light (same look on phones in dark mode as on desktop); [data-theme="dark"] below is kept for later */
 :root[data-theme="dark"]{
   --paper:#0B121B; --surface:#131D29; --ink:#E8EDF2; --muted:#9BA8B6; --line:rgba(232,237,242,.12);
   --green:#6CC198; --amber:#EDB458; --blue:#88A9EA;
@@ -220,6 +217,6 @@ a.btn{text-decoration:none}
   </div>
   <div class="fbot"><span>© 2026 WAAI</span><span>Wisely Applied AI</span></div>
 </div></footer>
-<script src="app.js?v=20261202"></script>
+<script src="app.js?v=20261202b"></script>
 </body>
 </html>
