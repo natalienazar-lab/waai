@@ -1,14 +1,16 @@
 // WAAI Subscribers: receives newsletter sign-ups and unsubscribes from the website (subscribe.php).
 // Setup: open the "WAAI Subscribers" Google Sheet > Extensions > Apps Script, paste this file, Save,
+// (it always writes to the sheet below by its id, so it works wherever the script lives),
 // then Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
 // Put the Web app URL into the GitHub secret SUBSCRIBE_SHEET_URL (or send it to Claude).
 // One row per email: subscribing again re-activates the same row, never duplicates it.
 
 const HEADERS = ['Дата підписки', 'Пошта', "Ім'я", 'Мова', 'Статус', 'Згода', 'Сторінка', 'Дата відписки', 'Нотатки'];
 const ACTIVE = 'Підписаний', OFF = 'Відписався';
+const SHEET_ID = '15gXp-0m5Rd-h4tHu4VD7Nbr3EKHcyAVP0E5FPjzbnVE'; // WAAI Subscribers
 
 function sheet_() {
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  const sh = SpreadsheetApp.openById(SHEET_ID).getSheets()[0];
   if (sh.getLastRow() === 0) {
     sh.appendRow(HEADERS);
     sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
@@ -52,6 +54,12 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// Opening the web app URL in a browser shows whether it can reach the sheet.
+function doGet() {
+  try { return out_({ ok: true, sheet: sheet_().getParent().getName(), rows: sheet_().getLastRow() - 1 }); }
+  catch (err) { return out_({ ok: false, error: String(err) }); }
 }
 
 // Run once from the editor (select "setup" and press Run) to add the header row and grant access.
