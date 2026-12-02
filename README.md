@@ -48,3 +48,10 @@ Extra repository secrets for the assessment (the deploy workflow writes them to 
 | `ASSESSMENT_SHEET_URL` | Optional: Apps Script web app URL of the "WAAI Assessment Leads" sheet |
 
 To link a booking page for the call button, set `BOOKING_URL` at the top of `assessment/app.js` (empty = the contact form).
+
+## Newsletter subscription
+
+- The "Stay in the loop" band in the footer (every page, EN and UA) posts to `subscribe.php`: name (optional), email, consent checkbox.
+- `subscribe.php` saves the subscriber to the "WAAI Subscribers" Google Sheet, sends a welcome email with a one-click unsubscribe link, and handles that link (`?unsubscribe=…&t=…`). If the sheet is not set up or does not answer, the details go to info@ so nobody is lost.
+- `scripts/subscribers-apps-script.gs` is the sheet's Apps Script (one row per email; status Підписаний / Відписався). Deploy it as a web app and put its URL into the repository secret `SUBSCRIBE_SHEET_URL`, then re-run the deploy workflow.
+- To show more social channels in the footer, fill in the address in the commented-out links next to LinkedIn in `index.html` and remove the comment marks.

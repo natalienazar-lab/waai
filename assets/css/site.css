@@ -470,3 +470,16 @@ footer.foot{display:block;padding-block:48px 28px}
 @media (max-width:900px){.princ{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){.mvis{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.pgrp.g1 .plist{grid-template-columns:minmax(0,1fr)}.xbar{justify-content:flex-start;margin-top:-16px}.pgrp{padding:18px}}
+
+/* ===== Newsletter subscription band (footer) ===== */
+.subband{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px 40px;align-items:center;padding:28px;margin-bottom:44px;border-radius:20px;background:linear-gradient(135deg,var(--green-soft),var(--blue-soft));color:var(--ink)}
+.subtxt h2{font-size:clamp(1.2rem,2.2vw,1.5rem);line-height:1.2;margin-bottom:8px}
+.subtxt p{color:var(--muted);line-height:1.5;max-width:44ch}
+.subform{padding:0;background:none;border:0;border-radius:0;gap:12px}
+.subrow{display:grid;grid-template-columns:1fr 1.3fr auto;gap:12px;align-items:end}
+.subrow .btn{white-space:nowrap;min-height:46px}
+.subform .chk{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-weight:400;font-size:.82rem;line-height:1.45;color:var(--muted);cursor:pointer}
+.subform .chk input{width:18px;height:18px;margin-top:1px;padding:0;accent-color:var(--green)}
+.subform .sent{font-size:.9rem;background:var(--surface)}
+@media (max-width:960px){.subband{grid-template-columns:1fr}}
+@media (max-width:560px){.subband{padding:22px 18px}.subrow{grid-template-columns:1fr}.subrow .btn{width:100%}}
