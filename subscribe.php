@@ -32,9 +32,13 @@ function to_sheet(array $data): bool {
     CURLOPT_POSTFIELDS => json_encode($data, JSON_UNESCAPED_UNICODE),
   ]);
   $res = curl_exec($ch);
+  $info = curl_getinfo($ch, CURLINFO_HTTP_CODE) . ' ' . curl_error($ch);
   curl_close($ch);
   $j = json_decode((string)$res, true);
-  return is_array($j) && !empty($j['ok']);
+  if (is_array($j) && !empty($j['ok'])) return true;
+  $GLOBALS['sheet_err'] = trim($info . ' ' . mb_substr((string)$res, 0, 300));
+  error_log('WAAI subscribe: sheet did not confirm: ' . $GLOBALS['sheet_err']);
+  return false;
 }
 
 function tell_team(string $subject, string $body, string $replyTo) {
@@ -42,6 +46,23 @@ function tell_team(string $subject, string $body, string $replyTo) {
   if (!mx_send(ASSESS_TEAM, $subject, $body, $replyTo)) {
     @local_send(FROM, $subject, '[Not delivered to ' . ASSESS_TEAM . ': ' . $GLOBALS['smtp_err'] . "]\n\n" . $body, '', $replyTo);
   }
+}
+
+// ---------- Health check: /subscribe.php?check=1 shows whether the site can reach the sheet ----------
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['check'])) {
+  rate_limit('sub_check', 20);
+  $url = assess_config()['subscribe_sheet_url'] ?? '';
+  $out = ['sheet_url_set' => $url !== '', 'config_keys' => array_keys(assess_config())];
+  if ($url !== '') {
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_TIMEOUT => 15]);
+    $res = curl_exec($ch);
+    $out['http'] = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $out['curl_error'] = curl_error($ch);
+    $out['reply'] = mb_substr((string)$res, 0, 200);
+    curl_close($ch);
+  }
+  json_out(200, $out);
 }
 
 // ---------- Unsubscribe link ----------
@@ -68,22 +89,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 // ---------- Subscribe (POST from the form) ----------
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_out(405, ['ok' => false, 'error' => 'method']);
 $f = fn(string $k, int $n) => clip($_POST[$k] ?? '', $n);
-if ($f('website', 200) !== '') json_out(200, ['ok' => true]); // honeypot: silently drop bots
+// Honeypot: a hidden field people never see. Browsers' autofill can fill it too, so a hit is still saved,
+// marked as a possible bot, but gets no welcome email.
+$bot = $f('hp_check', 200) !== '' || $f('website', 200) !== '';
 
 $email = $f('email', 200);
 $name = $f('name', 120);
 $lang = lang_of($f('lang', 5));
 $uk = $lang === 'uk';
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) json_out(422, ['ok' => false, 'error' => 'email']);
-if ($f('consent', 5) !== '1') json_out(422, ['ok' => false, 'error' => 'consent']);
 rate_limit('sub', 10);
+if ($bot) {
+  to_sheet(['action' => 'subscribe', 'email' => $email, 'name' => $name, 'lang' => $lang, 'consent' => 'POSSIBLE BOT (hidden field filled)', 'source' => $f('page', 100)]);
+  json_out(200, ['ok' => true]);
+}
+if ($f('consent', 5) !== '1') json_out(422, ['ok' => false, 'error' => 'consent']);
 rate_limit('sub_to', 3, 3600, strtolower($email));
 
 $saved = to_sheet(['action' => 'subscribe', 'email' => $email, 'name' => $name, 'lang' => $lang,
                    'consent' => CONSENT_VERSION, 'source' => $f('page', 100)]);
 if (!$saved) {
   tell_team("WAAI: new subscriber — $email",
-    "New newsletter subscriber (the Google Sheet is not set up or did not answer, please add by hand):\n\nEmail: $email\nName: $name\nLanguage: $lang\nConsent: yes, " . CONSENT_VERSION . "\nDate: " . date('Y-m-d H:i') . "\n", $email);
+    "New newsletter subscriber (the Google Sheet is not set up or did not answer, please add by hand):\n\nEmail: $email\nName: $name\nLanguage: $lang\nConsent: yes, " . CONSENT_VERSION . "\nDate: " . date('Y-m-d H:i') . "\n\nSheet answer: " . ($GLOBALS['sheet_err'] ?? 'not set up') . "\n", $email);
 }
 
 // Welcome email with the unsubscribe link (best effort: the subscription stands even if it is not delivered)
