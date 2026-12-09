@@ -4,6 +4,8 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://wisely-applied-ai.com%{REQUEST_URI} [L,R=301]
 
+AddType font/woff2 .woff2
+
 # Cache static assets, keep HTML fresh
 <IfModule mod_expires.c>
   ExpiresActive On
@@ -11,6 +13,7 @@ RewriteRule ^ https://wisely-applied-ai.com%{REQUEST_URI} [L,R=301]
   ExpiresByType application/javascript "access plus 7 days"
   ExpiresByType image/webp "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
 <IfModule mod_deflate.c>

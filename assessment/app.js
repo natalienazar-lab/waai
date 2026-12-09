@@ -49,6 +49,8 @@ const T={
 "sPrinciples": "Принципи",
 "sMaturity": "Модель зрілості",
 "sRoles": "Ролі",
+"footPrivacy": "Політика конфіденційності та кукі",
+"privacy": "Як ми бережемо дані",
 "footTag": "Відкрита методологія для організацій, де люди й ШІ працюють разом.",
 "footStart": "Почати",
 "ctaConsult": "Записатися на консультацію",
@@ -121,6 +123,8 @@ const T={
 "sPrinciples": "Principles",
 "sMaturity": "Maturity model",
 "sRoles": "Roles",
+"footPrivacy": "Privacy policy and cookies",
+"privacy": "How we protect your data",
 "footTag": "An open methodology for organisations where people and AI work together.",
 "footStart": "Get started",
 "ctaConsult": "Book a consultation",
@@ -200,7 +204,7 @@ function renderLead(){
     <label>${t("comp")}<input id="lcomp" required autocomplete="organization" maxlength="200" value="${esc(lead.comp || "")}"></label>
     <label>${t("role")}<input id="lrole" autocomplete="organization-title" maxlength="120" value="${esc(lead.role || "")}"></label>
     <input class="hp" id="lhp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label class="chk"><input type="checkbox" id="lok" required ${lead.ok ? "checked" : ""}><span>${t("consent")}</span></label>
+    <label class="chk"><input type="checkbox" id="lok" required ${lead.ok ? "checked" : ""}><span>${t("consent")} <a href="${home()}privacy/" target="_blank" rel="noopener">${t("privacy")}</a></span></label>
     <div class="row"><button class="btn" type="submit">${t("start")}</button></div>
   </form></section>`;
   const f = document.getElementById("lead");
