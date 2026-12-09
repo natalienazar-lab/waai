@@ -551,6 +551,9 @@ footer.foot{display:block;padding-block:48px 28px}
 .post-share span{color:var(--muted)}
 .post-share a,.post-share button{border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;background:none;color:var(--ink);font:inherit;cursor:pointer}
 .post-share a:hover,.post-share button:hover{border-color:var(--ink)}
+.post-share a.si{width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
+.post-share a.si:hover{color:var(--ink)}
+.post-share button{display:inline-flex;align-items:center;gap:8px;height:38px}
 .post-cta{max-width:980px;margin:56px auto 0;display:grid;grid-template-columns:1.4fr auto;gap:24px 40px;align-items:center;padding:36px 40px;border-radius:24px;color:var(--hero-fg);background:radial-gradient(80% 140% at 100% 0%,rgba(60,105,207,.4),transparent 60%),var(--hero-bg)}
 .post-cta .eyebrow{color:var(--core)}
 .post-cta h2{font-size:clamp(1.25rem,2.4vw,1.7rem);margin:10px 0}

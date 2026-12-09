@@ -8,7 +8,7 @@
   const copy = document.getElementById("copy-link");
   if (copy) copy.addEventListener("click", async () => {
     const url = document.querySelector('link[rel="canonical"]').href;
-    try { await navigator.clipboard.writeText(url); copy.textContent = T("Посилання скопійовано", "Link copied"); }
+    try { await navigator.clipboard.writeText(url); copy.querySelector("span").textContent = T("Посилання скопійовано", "Link copied"); }
     catch (e) { window.prompt(T("Скопіюйте посилання:", "Copy the link:"), url); }
   });
 
