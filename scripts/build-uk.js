@@ -75,6 +75,10 @@ html = html.replace('<button type="button" id="lang-en" aria-pressed="true">', '
 html = html.replace(/(\s(?:src|href))="(assets\/|contact\.php)/g, '$1="/$2');
 html = html.split('href="/assessment/"').join('href="/assessment/?lang=uk"');
 
+// 4b. Links and images that differ per language (e.g. blog articles): data-uk-href / data-uk-src
+html = html.replace(/href="[^"]*"(\s+)data-uk-href="([^"]*)"/g, 'href="$2"$1data-uk-href="$2"');
+html = html.replace(/src="[^"]*"(\s+)data-uk-src="([^"]*)"/g, 'src="$2"$1data-uk-src="$2"');
+
 // 5. Team photo alt text in Ukrainian
 for (const k of ["tm1", "tm2", "tm3"]) {
   const en = { tm1: "Iryna Kriuchkova", tm2: "Nadiya Trub", tm3: "Nati Nazar" }[k];
