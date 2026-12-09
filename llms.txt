@@ -53,3 +53,7 @@ For individuals (coming soon): webinars, practitioner training for business anal
 - Iryna Kriuchkova, co-founder, framework architect. Over 20 years in business analysis. https://www.linkedin.com/in/irynakriuchkova
 - Nadiya Trub, co-founder, product and delivery. Over 15 years as a product owner and analyst in B2B SaaS and healthtech. https://www.linkedin.com/in/nadiyatrub
 - Nati Nazar, co-founder, strategy and transformation. Over 15 years in consulting on strategy and digital transformation. https://www.linkedin.com/in/natinazar
+
+## Articles (blog)
+
+- [The AI pilot was a success. Does the business know?](https://wisely-applied-ai.com/blog/ai-pilot-and-business/) (Nadiya Trub, 10 Dec 2026; Ukrainian: https://wisely-applied-ai.com/uk/blog/ai-pilot-i-biznes/): a successful AI pilot is not the same as business value; three questions to agree on before a pilot (what must improve in the business, how the process works today, and when we will decide NOT to roll it out).
