@@ -51,7 +51,7 @@ For individuals (coming soon): webinars, practitioner training for business anal
 ## Founders
 
 - Iryna Kriuchkova, co-founder, framework architect. Over 20 years in business analysis. https://www.linkedin.com/in/irynakriuchkova
-- Nadiya Trub, co-founder, product and delivery. Over 15 years as a product owner and analyst in B2B SaaS and healthtech. https://www.linkedin.com/in/nadiyatrub
+- Nadiya Trub, co-founder, product and delivery. Over 15 years as a product owner and analyst in B2B SaaS and healthtech, AWS Certified AI Business Strategist. https://www.linkedin.com/in/nadiyatrub
 - Nati Nazar, co-founder, strategy and transformation. Over 15 years in consulting on strategy and digital transformation. https://www.linkedin.com/in/natinazar
 
 ## Articles (blog)
