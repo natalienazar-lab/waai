@@ -11,6 +11,6 @@
   document.documentElement.classList.add("festive");
   var l = document.createElement("link");
   l.rel = "stylesheet";
-  l.href = "/assets/css/festive.css?v=20261211";
+  l.href = "/assets/css/festive.css?v=20261211b";
   document.head.appendChild(l);
 })();
