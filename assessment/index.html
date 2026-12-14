@@ -174,8 +174,12 @@ a.btn{text-decoration:none}
 .soc a:hover{border-color:var(--ink);color:var(--ink)}
 @media (max-width:960px){.subband{grid-template-columns:1fr}}
 @media (max-width:560px){.subband{padding:22px 18px}.subrow{grid-template-columns:1fr}}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--hero-muted,#9fb0c8);margin-bottom:14px}.crumbs a{color:inherit;text-decoration:none}.crumbs a:hover{text-decoration:underline}.crumbs [aria-current]{color:var(--hero-fg,#fff)}
 </style>
 <script src="/assets/js/festive.js?v=20261211b" defer></script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wisely-applied-ai.com/"}, {"@type": "ListItem", "position": 2, "name": "AI maturity assessment", "item": "https://wisely-applied-ai.com/assessment/"}]}
+</script>
 </head>
 <body>
 <header class="snav"><div class="sin">
@@ -186,6 +190,7 @@ a.btn{text-decoration:none}
 </div></header>
 <header class="top"><div class="in">
   <div class="htext">
+    <nav class="crumbs" aria-label="Breadcrumb"><a class="js-home" href="/" data-i="bcHome">Home</a><span aria-hidden="true">›</span><span aria-current="page" data-i="mAssess">Maturity assessment</span></nav>
     <div class="eyebrow" data-i="eyebrow">WAAI · Quick AI maturity assessment</div>
     <h1 id="h1">What is your company's <em>AI maturity</em> level?</h1>
     <p data-i="lede">An honest self-check on the WAAI model, with your first next steps.</p>
@@ -216,7 +221,7 @@ a.btn{text-decoration:none}
   </div>
   <div class="fbot"><span>© 2026 WAAI · Wisely Applied AI</span><a class="js-link" data-h="privacy/" href="/privacy/" data-i="footPrivacy">Privacy policy and cookies</a></div>
 </div></footer>
-<script src="app.js?v=20261210b"></script>
+<script src="app.js?v=20261214"></script>
 <script src="/assets/js/notice.js?v=20261210b" defer></script>
 </body>
 </html>

@@ -645,3 +645,8 @@ footer.foot{display:block;padding-block:48px 28px}
 .gd-steps li{font-size:.78rem;padding:3px 9px;border-radius:999px;background:var(--green-soft)}
 .gd-steps li:nth-child(3),.gd-steps li:nth-child(4){background:var(--blue-soft)}.gd-steps li:nth-child(5),.gd-steps li:nth-child(6){background:var(--amber-soft)}
 .gd-more{align-content:center}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.crumbs [aria-current]{color:var(--ink)}
+.post-hero .crumbs{color:var(--hero-muted)}.post-hero .crumbs a{color:var(--hero-muted)}.post-hero .crumbs a:hover{color:var(--hero-fg)}.post-hero .crumbs [aria-current]{color:var(--hero-fg);text-transform:none;letter-spacing:0;font-family:inherit;font-size:.85rem}
+.lg-head .crumbs{margin-bottom:2px}
