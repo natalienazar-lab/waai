@@ -169,6 +169,19 @@ Object.assign(UK, {
 
 /* AI pilot guide (#pilot) */
 Object.assign(UK, {
+  sGuides:"Настанови",
+  fwGuides:"Практичні гайди, як застосовувати WAAI у вашій організації: від ШІ-пілотів до хакатонів. Нові настанови додаються регулярно.",
+  gBack:"← Усі настанови",
+  gTitle:"Настанови WAAI",
+  gLede:"Практичні гайди, що перетворюють фреймворк на щоденну роботу: крок за кроком, із шаблонами й метриками. Оберіть той, що підходить для вашого наступного кроку.",
+  gK1:"Пілотування ШІ",
+  gK2:"Хакатони",
+  gOpen:"Відкрити гайд →",
+  gSteps:"<li>Знайди</li><li>Заміряй</li><li>Зроби ставку</li><li>Перевір</li><li>Оціни</li><li>Виріши</li>",
+  gHackT:"ШІ-хакатон",
+  gHack:"Як провести внутрішній ШІ-хакатон, що закінчується справжніми пілотами, а не лише демо.",
+  gMoreT:"Нові гайди вже в роботі",
+  gMore:"Підпишіться внизу, щоб дізнатися, коли вийде наступний.",
   pgAssess:"Пройти діагностику ШІ-зрілості →",
   pgDecT:"Чотири можливі рішення",
   fwGuide:"Настанови · пілотування ШІ",
@@ -242,7 +255,7 @@ document.querySelectorAll(".fwnav").forEach(h => h.appendChild(tpl.content.clone
 const EN = {};
 document.querySelectorAll("[data-i]").forEach(el => { if (!(el.dataset.i in EN)) EN[el.dataset.i] = el.innerHTML; });
 let lang = "en";
-const FW = ["framework","manifesto","principles","maturity","roles","pilot"];
+const FW = ["framework","manifesto","principles","maturity","roles","guides","pilot"];
 
 function mark(sel, attr, val){ document.querySelectorAll(sel).forEach(a => { if (a.dataset[attr] === val) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); }); }
 function route(){
@@ -250,7 +263,7 @@ function route(){
   if (!document.querySelector('.page[data-page="'+id+'"]')) id = "home";
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.dataset.page === id));
   mark("[data-nav]", "nav", FW.includes(id) ? "framework" : id);
-  mark("[data-sub]", "sub", id);
+  mark("[data-sub]", "sub", id === "pilot" ? "guides" : id);
   document.getElementById("menu").classList.remove("open");
   document.getElementById("burger").setAttribute("aria-expanded","false");
   window.scrollTo(0,0);
