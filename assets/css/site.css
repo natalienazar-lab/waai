@@ -650,3 +650,8 @@ footer.foot{display:block;padding-block:48px 28px}
 .crumbs [aria-current]{color:var(--ink)}
 .post-hero .crumbs{color:var(--hero-muted)}.post-hero .crumbs a{color:var(--hero-muted)}.post-hero .crumbs a:hover{color:var(--hero-fg)}.post-hero .crumbs [aria-current]{color:var(--hero-fg);text-transform:none;letter-spacing:0;font-family:inherit;font-size:.85rem}
 .lg-head .crumbs{margin-bottom:2px}
+/* breadcrumbs: make the links look clickable */
+.crumbs a{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}
+.crumbs a:hover{text-decoration-color:currentColor}
+.crumbs [aria-current]{color:var(--muted)}
+.post-hero .crumbs a{color:var(--hero-fg)}.post-hero .crumbs [aria-current]{color:var(--hero-muted)}
