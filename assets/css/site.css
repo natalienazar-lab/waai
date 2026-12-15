@@ -655,3 +655,15 @@ footer.foot{display:block;padding-block:48px 28px}
 .crumbs a:hover{text-decoration-color:currentColor}
 .crumbs [aria-current]{color:var(--muted)}
 .post-hero .crumbs a{color:var(--hero-fg)}.post-hero .crumbs [aria-current]{color:var(--hero-muted)}
+/* hackathon guide (#hackathon) */
+.hk-fmts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hk-fmts li{gap:8px;padding:18px}
+.hk-fmts li:nth-child(2){background:var(--blue-soft)}.hk-fmts li:nth-child(3){background:var(--amber-soft)}
+.hk-fmts .hk-r{display:block;border-top:1px dashed color-mix(in srgb,var(--ink) 20%,transparent);padding-top:8px;margin-top:4px;color:var(--ink)!important;font-size:.88rem}
+.hk-fmts .hk-r b{display:block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;font-weight:400;color:var(--muted)}
+.hk-suc{margin:0;padding-left:1.1em;display:grid;gap:8px;line-height:1.5}
+.hk-suc b{font-weight:500}
+.gd-steps.hk3 li:nth-child(2){background:var(--blue-soft)}.gd-steps.hk3 li:nth-child(3){background:var(--amber-soft)}
+.pl-t td a{color:var(--ink)}
+@media (max-width:760px){.hk-fmts{grid-template-columns:1fr}}
+.hk-fmts li::after{display:none!important}
