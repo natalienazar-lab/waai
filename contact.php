@@ -17,7 +17,7 @@ $email = field('email', 200);
 if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) fail(422, 'invalid');
 
 $interests = ['consult' => 'Private consultation', 'training' => 'Corporate training', 'webinar' => 'Webinars or practitioner training',
-              'assess' => 'Maturity assessment', 'partner' => 'Design partner', 'other' => 'Something else'];
+              'assess' => 'Maturity assessment', 'pilot' => 'AI pilot (WAAI Proof Run)', 'hackathon' => 'AI hackathon (WAAI Value Hack)', 'template' => 'Template', 'partner' => 'Design partner', 'other' => 'Something else'];
 $interest = $interests[field('interest', 20)] ?? 'Not specified';
 
 $body = "Name: $name\nEmail: $email\nCompany: " . field('company', 200) . "\nCompany size: " . field('size', 20)
