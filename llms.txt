@@ -43,6 +43,7 @@ A "centre" is a role, not necessarily a department.
 - Maturity model (L1 to L5) and a quick AI maturity assessment.
 - Roles and responsibilities model (the three centres).
 - Guidelines (https://wisely-applied-ai.com/#guides): practical guides. First: WAAI Proof Run (https://wisely-applied-ai.com/#pilot), a six-step way to pilot AI ideas (Spot, Baseline, Bet, Test, Judge, Decide) that measures impact on the value flow and ends in one of four decisions: Stop, Refine, Adopt or Scale.
+  Second: WAAI Value Hack (https://wisely-applied-ai.com/#hackathon), a guide to AI hackathons where people find problems, shape ideas and test them with AI. Three formats (Problem Discovery, Solution Ideation, Prototyping), no coding required; results feed into automation fit assessment or a Proof Run pilot.
 
 ## Programs
 
