@@ -169,6 +169,9 @@ Object.assign(UK, {
 
 /* AI pilot guide (#pilot) */
 Object.assign(UK, {
+  opt7:"Провести ШІ-пілот (WAAI Proof Run)",
+  opt8:"Провести ШІ-хакатон (WAAI Value Hack)",
+  opt9:"Шаблон із настанов (картка Proof Run чи Hackathon Canvas)",
   bcHome:"Головна",
   sGuides:"Настанови",
   fwGuides:"Практичні гайди, як застосовувати WAAI у вашій організації: від ШІ-пілотів до хакатонів. Нові настанови додаються регулярно.",
@@ -327,6 +330,11 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange", route);
+/* CTAs with data-interest preselect the reason in the contact form */
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-interest]"); if (!a) return;
+  const s = document.getElementById("f-interest"); if (s) s.value = a.dataset.interest;
+});
 
 function setLang(l){
   lang = l;
