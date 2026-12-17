@@ -330,10 +330,17 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange", route);
+/* "Template" chosen in the contact form: hint which guide's template to name */
+function tplHint(){
+  const s = document.getElementById("f-interest"), m = document.getElementById("f-msg"); if (!s || !m) return;
+  m.placeholder = s.value === "template" ? (lang === "uk" ? "Напишіть, шаблон з якої настанови вам потрібен" : "Tell us which guide's template you need") : "";
+}
+document.getElementById("f-interest")?.addEventListener("change", tplHint);
 /* CTAs with data-interest preselect the reason in the contact form */
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-interest]"); if (!a) return;
   const s = document.getElementById("f-interest"); if (s) s.value = a.dataset.interest;
+  tplHint();
   const m = document.getElementById("f-msg"), g = a.dataset.guide;
   if (m && g && (!m.value.trim() || m.dataset.auto === m.value)) {
     m.value = lang === "uk" ? "Я хочу замовити шаблон із настанови «" + g + "»." : "I'd like to order the template from the “" + g + "” guide.";
